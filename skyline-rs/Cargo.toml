@@ -1,0 +1,58 @@
+[package]
+name = "fun_with_vtables"
+version = "0.1.0"
+authors = ["LilyLambda"]
+edition = "2018"
+
+[package.metadata.skyline]
+titleid = "01006A800016E000"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+skyline = { git = "https://github.com/ultimate-research/skyline-rs.git" }
+skyline_smash = { git = "https://github.com/ultimate-research/skyline-smash.git", features = ["weak_l2cvalue"] }
+smash_script = { git = "https://github.com/WuBoytH/smash-script.git", branch = "development" }
+smashline = { git = "https://github.com/hdr-development/smashline.git" }
+smash_singletons = { git = "https://github.com/WuBoytH/smash_singletons.git" }
+
+[build-dependencies]
+uuid = "=1.20.0"
+indexmap = "=2.13.1"
+unicode-segmentation = "=1.12.0"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+opt-level = 'z'
+panic = "abort"
+lto = true
+codegen-units = 1
+
+[features]
+f45_on_situation_change = []
+f66_on_grabbed = []
+f72_on_add_damage = []
+f134_get_body_reflector_param = []
+w06_w29_on_generate_setup_on_attack_hit = []
+f36_f68_on_attack_on_damage = []
+f100_on_kill = []
+f53_on_reflector_collision = []
+f50_on_shield_collision = []
+f128_f129_f130_battle_events = []
+f68_f101_on_damage_check_can_transition_status = []
+f21_f23_on_pause_on_unpause = []
+f137_check_damage_reaction = []
+f144_on_request_hit_effect = []
+w29_on_attack_hit = []
+w07_w17_on_generate_activate_on_frame = []
+w09_on_remove = []
+w30_w31_on_reflect_apply_reflect_speed_life = []
+w32_on_reflect_turn = []
+w22_on_attack = []
+w37_on_damage_hit = []
+w91_check_instant_death = []
+w96_on_request_hit_effect = []
+w58_is_pocketable = []
